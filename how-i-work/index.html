@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I work | Mohit Raj</title>
+<meta name="description" content="How Mohit Raj makes product decisions, the guardrails he keeps, and how he runs AI coding agents as an engineering team.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Spline+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="bar__name" href="/">Mohit Raj</a>
+    <nav aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/how-i-work/" aria-current="page">How I work</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <header class="case-head">
+    <p class="result__crumb">mohitraj › how-i-work</p>
+    <h1>How I work</h1>
+    <p class="summary">The principles behind the case studies, the lines I don't cross, and an honest account of how the building actually gets done.</p>
+  </header>
+
+  <article class="prose">
+    <h2>AI coding agents are my engineering team</h2>
+    <p>I don't hand-write production code. I work with AI coding agents the way a product manager works with engineers, and I'm specific about where my part starts and ends.</p>
+    <ul>
+      <li><strong>I own:</strong> the problem, the scope, the constraints, the acceptance criteria, the trade-offs, and the go or no-go on every production release.</li>
+      <li><strong>The agents own:</strong> writing the code, running the tests, and reporting back what they found, including their own mistakes.</li>
+      <li><strong>I review:</strong> by using the real screens, comparing them with what we agreed, and reporting defects with screenshots.</li>
+    </ul>
+    <p>I write briefs in phases, each with an explicit point to stop and wait for my approval. Before anything risky, the first phase is a read-only audit that changes nothing. On one migration, that audit found three flaws in the plan that would each have broken the live site; the change went live with zero restarts on the services already running. On another, I asked for a real end-to-end test of our alerts rather than a configuration check, and it showed that not a single alert was reaching the team, even though every check had passed.</p>
+    <p>Rollback plans get written before the change, not after.</p>
+
+    <h2>Principles I keep coming back to</h2>
+
+    <h3>Measure before you claim</h3>
+    <p>If the product says a page has been pushed down, there has to be dated proof. Absence of a result isn't counted as progress. This one rule shaped more decisions than any other.</p>
+
+    <h3>Flag bad data, don't delete it</h3>
+    <p>Invalid readings, internal traffic and broken records are kept and marked, not removed. That keeps every decision reversible, and it means we can always explain a number later.</p>
+
+    <h3>A person confirms before the machine decides</h3>
+    <p>AI suggestions sit next to an empty choice that a person has to make. Automation comes after we've seen the suggestions be right, not before.</p>
+
+    <h3>Decide at gates</h3>
+    <p>Plans have a few fixed dates where a decision must be made with the evidence available. Gates make an uncomfortable result visible early, which is the point.</p>
+
+    <h3>Write what you learned, not what you did</h3>
+    <p>Activity isn't progress. A status update that says "sent 40 emails" is replaced with what those emails taught us.</p>
+
+    <h3>Say what you're not doing, and why</h3>
+    <p>Every deliberate non-goal gets a written reason, so nobody mistakes a decision for something we forgot.</p>
+
+    <h2>Lines I don't cross</h2>
+    <ul>
+      <li><strong>No fake scarcity.</strong> A "places taken" counter counts real, verified people or it doesn't exist.</li>
+      <li><strong>No promises we can't measure.</strong> We say push down, never remove or guaranteed.</li>
+      <li><strong>No work that hides information the public needs.</strong> Court records, regulator findings and serious journalism are on a published refusal list.</li>
+      <li><strong>No wording that implies more than is true.</strong> "Founding member" became "Pioneer member" because the first implied ownership.</li>
+    </ul>
+
+    <h2>Before product</h2>
+    <p>I studied mechanical engineering, and the most useful management training I had was directing my university's festival: a ₹40 lakh budget, about 5,000 attendees, and sponsors, vendors, security and hospitality all needing a decision at once. I then coordinated 24 student societies as Management Lead for student welfare.</p>
+    <p>Outside work I paint (I won a national-level competition), I've trained in powerlifting for ten years and coach a few clients, and I play chess. All three reward the same habit: look at what's actually there before deciding what to do.</p>
+  </article>
+
+  <nav class="pager" aria-label="Case studies">
+    <div><span>Previous</span><a href="/measurement/">Measure before you claim</a></div>
+    <div style="text-align:right"><span>Back to</span><a href="/">All work</a></div>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">Email <a href="mailto:mohit2907raj@gmail.com">mohit2907raj@gmail.com</a></div>
+</footer>
+</body>
+</html>

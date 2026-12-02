@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measure before you claim | Mohit Raj</title>
+<meta name="description" content="Case study: rebuilding lead scoring around evidence, correcting a 24x cost estimate, choosing an AI model on data, and doing the capacity maths before committing to a target.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Spline+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="bar__name" href="/">Mohit Raj</a>
+    <nav aria-label="Main">
+      <a href="/#work" aria-current="page">Work</a>
+      <a href="/how-i-work/">How I work</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <header class="case-head">
+    <p class="result__crumb">mohitraj › work › measurement</p>
+    <h1>Measure before you claim: scoring, costs and a target that couldn't be hit</h1>
+    <p class="summary">A reputation product sells a measurement the customer can't check for themselves. If the measurement is wrong, the product is lying. These are the times I found out ours was wrong, and what I changed.</p>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Product owner; wrote the specs, checked results by hand</dd></div>
+      <div><dt>When</dt><dd>Sep–Oct 2026</dd></div>
+      <div><dt>Built with</dt><dd>AI coding agents</dd></div>
+      <div><dt>What it covers</dt><dd>A lead pipeline, the cost model, AI model choice</dd></div>
+    </dl>
+  </header>
+
+  <article class="prose">
+    <h2>A hotel scored zero while its page one said "cockroaches"</h2>
+    <p>We built a pipeline to find local businesses with damaging content on their first page of Google, as leads for the sales team. It discovered 2,196 businesses in its first city. Then I looked at what it was scoring.</p>
+    <p>One hotel scored <strong>zero</strong>. Its first page of Google said "cockroaches", "DO NOT STAY HERE" and "bedbugs and roaches everywhere". Another business was flagged as damaged because every result was about a different hotel chain with a similar name.</p>
+    <p>Rather than tune weights until the numbers looked right, I checked three businesses by hand against Google results localised to their city, and rebuilt the scoring around one principle:</p>
+    <blockquote>A website's domain tells you what a page is. Only what the page says tells you whether it's damaging.</blockquote>
+    <p>A review site appearing in the results isn't evidence on its own. A one-star review quoting cockroaches is.</p>
+
+    <h3>Never guess</h3>
+    <p>Two rules came out of the same work, and both cost us coverage on purpose. If a search result showed a rating but not its scale, we didn't assume it was out of five; we didn't score it. If we couldn't find a contact email on a business's own pages, we didn't invent <em>info@</em>; the lead went out without one.</p>
+
+    <h3>Location changes everything</h3>
+    <p>The same search, targeted at a city and then at its state, returned <mark>0 of 10 results in common.</mark> So every reading is pinned to the business's own city, and any reading that couldn't be pinned is stored for audit but never scored and never shown to a customer.</p>
+
+    <h3>Research that overturned my assumption</h3>
+    <p>I'd assumed plumbers and electricians, with their reputation for disputes, would be the best leads. The data said they're among the highest-rated trades on Google, at 4.4 to 4.8 stars, while home improvement is the most complained-about category at the Better Business Bureau. A star rating and a damaging link are different signals, so I re-tiered professions by complaint volume and weak search presence rather than by rating.</p>
+
+    <h2>Our cost per customer was 24 times lower than we thought</h2>
+    <p>The product writes and publishes content for each client every day using AI. Our estimate said that cost <strong>$11.06</strong> per customer per month. When I had it measured from the AI provider's own per-call costs, the real figure was <strong>$0.45</strong>.</p>
+
+    <figure>
+      <div class="bars" role="img" aria-label="Estimated cost per customer per month: $11.06. Measured: $0.45.">
+        <div class="bars__row"><span>Estimated, 12 Sep</span><span class="bars__track"><span class="bars__fill bad" style="width:100%"></span><span class="bars__val">$11.06</span></span></div>
+        <div class="bars__row"><span>Measured, 14 Sep</span><span class="bars__track"><span class="bars__fill" style="width:4.1%"></span><span class="bars__val">$0.45</span></span></div>
+      </div>
+      <figcaption>Cost per customer per month for AI-generated content. The estimate came from subtraction: every unexplained dollar of spend had been assigned to image generation.</figcaption>
+    </figure>
+
+    <p>The lesson wasn't the number. It was that a cost worked out by subtraction will quietly absorb every mistake around it. From then on, every AI feature shipped with a per-call cost record, a monthly cap and a pause switch, built alongside the feature rather than after the first bill.</p>
+
+    <h2>Choosing an AI model on evidence</h2>
+    <p>The pipeline uses AI to pre-classify each search result. I had five models tested on the same set of 10-result searches, judged on accuracy, cost and speed.</p>
+
+    <figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Model</th><th scope="col">Correct</th><th scope="col">Cost per search</th><th scope="col">Speed</th></tr></thead>
+          <tbody>
+            <tr class="pick"><td>Qwen3 30B (chosen)</td><td class="num">39 of 40</td><td class="num">about $0.0001</td><td>about 2 s</td></tr>
+            <tr><td>Gemini 2.5 Flash Lite</td><td class="num">10 of 10, one empty reply in four runs</td><td class="num">$0.00024</td><td>–</td></tr>
+            <tr><td>Mistral Small 3.2</td><td class="num">10 of 10</td><td class="num">$0.00018</td><td>19–22 s</td></tr>
+            <tr><td>GPT-4.1 nano</td><td class="num">7 of 10</td><td class="num">$0.00021</td><td>–</td></tr>
+            <tr><td>GPT-5 nano</td><td>Unusable output</td><td class="num">$0.00063</td><td>23 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>Comparison run on 25 September 2026. At the chosen model's price, classifying a lead cost about a tenth of a cent.</figcaption>
+    </figure>
+
+    <p>Even the winner stays a suggestion. The AI's answer appears next to an empty dropdown, and a person confirms every row. That check caught a review site the AI had labelled as belonging to the client, with 90% confidence. The confidence score wasn't telling us anything, so I don't let it decide anything.</p>
+
+    <h2>A target that couldn't be hit, shown before we missed it</h2>
+    <p>I set a goal of 20 qualified leads a day. Then I did the arithmetic on the first real batch: of 9 leads researched, 4 qualified (44%), and only 2 at medium confidence or better (22%). At that rate, 20 qualified leads a day needs 225 to 450 search credits. Our daily cap was 120.</p>
+    <p>The target was impossible as configured. Saying so on day one meant the conversation was about yield and budget, not about a missed number three weeks later. I also set a reporting rule for the whole team: funnel percentages are always shown as a share of leads sent, never of the previous step, and are hidden entirely below 10 leads, because small samples flatter.</p>
+
+    <section class="honest" aria-labelledby="m-honest">
+      <h2 id="m-honest">What I'd do differently</h2>
+      <p>Nothing in this pipeline reached a paying customer. The first batch's 44% was probably closer to 11% once I looked hard at which leads were weak, and instead of closing the loop to a sale I kept adding scope: more professions, a tiering system, a contact-finding step. The machine it ran on then failed, and the pipeline has been offline since mid-November.</p>
+      <p>I'd stop at one city, ten good leads and one sales conversation before building anything else. The measurement discipline was right. The order of work wasn't.</p>
+    </section>
+  </article>
+
+  <nav class="pager" aria-label="Case studies">
+    <div><span>Previous</span><a href="/online-reputation/">Out-rank, never remove</a></div>
+    <div style="text-align:right"><span>Next</span><a href="/how-i-work/">How I work</a></div>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">Client names, internal systems and unpublished figures are left out on purpose. Dates and numbers come from project records.</div>
+</footer>
+</body>
+</html>

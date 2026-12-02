@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Reputation Bureau: a dashboard small businesses pay for | Mohit Raj</title>
+<meta name="description" content="Case study: designing Presence, the client dashboard for The Reputation Bureau, and its boundary with the Daxira content engine.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Spline+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="bar__name" href="/">Mohit Raj</a>
+    <nav aria-label="Main">
+      <a href="/#work" aria-current="page">Work</a>
+      <a href="/how-i-work/">How I work</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <header class="case-head">
+    <p class="result__crumb">mohitraj › work › reputation-bureau</p>
+    <h1>The Reputation Bureau: a dashboard small businesses pay for</h1>
+    <p class="summary">The Reputation Bureau builds a small business's website, publishes content for it, sets up its Google Business Profile and listings, and shows the progress on a dashboard called Presence. I own Presence.</p>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Product owner, Presence</dd></div>
+      <div><dt>When</dt><dd>Nov–Dec 2026</dd></div>
+      <div><dt>Built with</dt><dd>AI coding agents; a separate developer builds Daxira</dd></div>
+      <div><dt>Status</dt><dd>Live, first paying client, pilot testing</dd></div>
+    </dl>
+  </header>
+
+  <article class="prose">
+    <h2>The problem</h2>
+    <p>A client moves through a lot of states before they see any results: they check their visibility score for free, confirm their email, ask for a quote, get quoted, wait while we build their site, and finally become an active member. The first dashboard showed roughly the same screen through all of it, so people couldn't tell where they stood or what happened next.</p>
+    <p>It wasn't theoretical. Our first paying client ended up in the wrong stage, with no way to sign out or see billing from her header. My instruction for the redesign was one line: the stages must be clearly separate and should not create any confusion.</p>
+    <p>Behind Presence sits <strong>Daxira</strong>, the content engine. One topic becomes a website article plus YouTube and social video versions, and Daxira publishes them. That raised a second problem: which system owns what.</p>
+
+    <h2>What I decided</h2>
+
+    <div class="decision">
+      <h3>Split the journey into three phases, not one long screen</h3>
+      <p>Everything up to a confirmed email is one phase. Requesting and receiving a quote is a second. Building the site is a third. Each phase has its own screen, a locked preview shows what's coming next, and staff move a client between stages from the admin panel, which switches their dashboard automatically. Pricing moved out of the page body and into the header under Subscription.</p>
+      <p class="tradeoff">Shipped to production on 30 November. Trade-off: I built it on production directly to fix the paying client's experience quickly, rather than waiting for the larger redesign on staging.</p>
+    </div>
+
+    <figure>
+      <div class="stages">
+        <section class="stage">
+          <h4>Getting started</h4>
+          <ol><li>Free visibility score</li><li>Email confirmed</li></ol>
+          <p>Shows: your score, what we'd fix.</p>
+        </section>
+        <section class="stage">
+          <h4>Quote</h4>
+          <ol><li>Quote requested</li><li>Quoted</li></ol>
+          <p>Shows: your quote, a locked preview of the dashboard.</p>
+        </section>
+        <section class="stage">
+          <h4>Building</h4>
+          <ol><li>Setting up</li><li>Member</li></ol>
+          <p>Shows: build status, then the full dashboard.</p>
+        </section>
+      </div>
+      <figcaption>The three phases. Staff move a client forward from the admin panel and the client's dashboard changes with them.</figcaption>
+    </figure>
+
+    <div class="decision">
+      <h3>Every login lives in Daxira. Presence holds none.</h3>
+      <p>Clients connect Google Search Console, Analytics, YouTube and their social accounts. I decided all of those keys and connections live in one place, Daxira, under the client's profile. Presence's Connect buttons hand the client over to Daxira, and Presence only shows the finished reports Daxira sends back. One system to secure, one source of truth for the numbers.</p>
+      <p class="tradeoff">Trade-off: the social Connect buttons stay hidden until the Daxira side is built, and existing direct connections stay in place until we approve the switch.</p>
+    </div>
+
+    <div class="decision">
+      <h3>Clients approve content before it goes out, with firm rules</h3>
+      <p>Clients see the whole month's posts on a calendar ahead of time. They can approve one post, several, or the whole month, or switch on auto-approve. Each article and its videos form one unit that the client can edit <strong>once</strong>. Discarding an edit brings back the previous version and still uses up the edit. Anything not approved 24 hours before its publish time is <strong>skipped</strong>, never published late.</p>
+      <p>Before designing any of this, I had Daxira's existing system read end to end. It already supported versioned approval, restore and scheduled releases, so most of the work could happen in Presence with one core change on the Daxira side instead of a rebuild.</p>
+      <p class="tradeoff">Trade-off: one edit is strict. It keeps the content pipeline predictable and stops a single post from looping through endless revisions.</p>
+    </div>
+
+    <div class="decision">
+      <h3>Cut scope the moment it was wrong</h3>
+      <p>On 1 December a new "Your website" section went to production, then I realised it had landed on the old dashboard, when we'd agreed paying members would get the new one. I rolled production back the same day and rebuilt the section on staging inside the new design.</p>
+      <p>Reviewing it there, I made six changes, including: rename it to "AI Site Builder" so nobody confuses it with Connections, make the brief form one-time, show build status at the top, and cut change rounds from two to one.</p>
+      <p class="tradeoff">Trade-off: fewer revisions for clients, in exchange for a build process the team can actually deliver at volume.</p>
+    </div>
+
+    <div class="decision">
+      <h3>Let clients in with one tap</h3>
+      <p>Each client gets a one-time dashboard link that's replaced after every use, with an emailed sign-in code as the fallback. It removes the "I forgot my password" step from a product most clients open a few times a month.</p>
+    </div>
+
+    <h2>What happened</h2>
+    <ul>
+      <li>The stage-based dashboard went live on 30 November.</li>
+      <li>On 1 December the paying client was moved into the right stage, got sign-out and billing in her header, and was emailed about the change.</li>
+      <li>One-time sign-in links are live in production.</li>
+      <li>The new dashboard, the Daxira integration and the AI Site Builder are on staging, with a written pilot test guide for the team.</li>
+    </ul>
+
+    <section class="honest" aria-labelledby="rb-honest">
+      <h2 id="rb-honest">What I'd do differently</h2>
+      <p>I haven't interviewed clients yet. Every decision here came from watching one real client, testing with demo businesses and my own judgement. That's the next thing I'm doing.</p>
+      <p>A test scan of a real low-rated business scored 4 out of 100, which was right, but it missed a warning thread ranking first on Google for that business. For a reputation product that's the core promise, so it's the most important fix ahead of any new feature.</p>
+      <p>And the metric I want next is simple: how many people go from free score, to quote, to paying member.</p>
+    </section>
+  </article>
+
+  <nav class="pager" aria-label="Case studies">
+    <div></div>
+    <div style="text-align:right"><span>Next case study</span><a href="/online-reputation/">Out-rank, never remove</a></div>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">Client names, internal systems and unpublished figures are left out on purpose. Dates and numbers come from project records.</div>
+</footer>
+</body>
+</html>
